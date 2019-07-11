@@ -25,7 +25,7 @@
 
 最后拿结果一看,嘿嘿,效果还不错,再最后整理了一下,得到的结果如下:
 
-/**
+`/**
  * 将对象转换成数组
  * @author tauichen 2019-06-28
  * @param $obj object
@@ -46,4 +46,4 @@ if (!function_exists('objectToArray')) {
         eval('$return = ' . $subject . ';');
         return $return;
     }
-}
+}`
