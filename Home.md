@@ -12,17 +12,15 @@
 看到这,再往细一点看,凡是有类的地方,都有'__set_state'(字样,且是单独成行,这时想法来了,是不是可以将这样的几行直接给替换掉,然后直接把字符串转成数组?
 
 想做就做,反正试一下又没关系,大不了失败而已
-
-`$pattern = '/(.*)__set_state\(/';`
-
-`$subject = preg_replace($pattern, '', $subject);`
-
+```
+$pattern = '/(.*)__set_state\(/';
+$subject = preg_replace($pattern, '', $subject);
+```
 然而替换过后,我发现使用eval后提示有问题,再仔细看了一下数组,原来是一个最基本的问题()都是成对出现的,我把前面的括号去了,但是后面还有一个括号没去,造成了错误,一般这个右括号都是两个一起出现的,这不就好办了吗?
-
-`$pattern = '/\)\)/';`
-
-`$subject = preg_replace($pattern, ')', $subject);`
-
+```
+$pattern = '/\)\)/';
+$subject = preg_replace($pattern, ')', $subject);
+```
 最后拿结果一看,嘿嘿,效果还不错,再最后整理了一下,得到的结果如下:
 
 ```
